@@ -1,0 +1,74 @@
+{
+  "time": "2026-12-28T20:17:11.876+00:00",
+  "run": "20261228T201658Z-599",
+  "python": "3.12.3",
+  "pymodbus": "3.16.3",
+  "tls_library": "OpenSSL 3.0.13 30 Jan 2024",
+  "baseline": {
+    "success": 30,
+    "attempts": 30,
+    "end": "OPEN",
+    "median_ms": 12.0955,
+    "median_total_ms": 13.2965,
+    "connected": 20,
+    "denied": 0,
+    "inconclusive": 0
+  },
+  "defended": {
+    "success": 30,
+    "attempts": 30,
+    "end": "OPEN",
+    "median_ms": 11.753,
+    "median_total_ms": 13.083,
+    "connected": 0,
+    "denied": 20,
+    "inconclusive": 0
+  },
+  "certificates": {
+    "missing": {
+      "client_error": "[SSL: TLSV13_ALERT_CERTIFICATE_REQUIRED] tlsv13 alert certificate required (_ssl.c:2571)",
+      "server": {
+        "time": "2026-12-28T20:17:14.163+00:00",
+        "peer": "10.45.11.2",
+        "accepted": false,
+        "forwarded": 0,
+        "writes": 0,
+        "error": "[SSL: PEER_DID_NOT_RETURN_A_CERTIFICATE] peer did not return a certificate (_ssl.c:1001)"
+      },
+      "rejected": true
+    },
+    "untrusted": {
+      "client_error": "[SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:2571)",
+      "server": {
+        "time": "2026-12-28T20:17:14.181+00:00",
+        "peer": "10.45.11.2",
+        "accepted": false,
+        "forwarded": 0,
+        "writes": 0,
+        "error": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1001)"
+      },
+      "rejected": true
+    }
+  },
+  "corp_802": "refused",
+  "plaintext_from_hmi": "refused",
+  "secure": {
+    "success": 30,
+    "attempts": 30,
+    "end": "OPEN",
+    "median_ms": 23.388,
+    "median_total_ms": 32.7135,
+    "connected": 0,
+    "denied": 20,
+    "inconclusive": 0
+  },
+  "observed_cleartext_writes": 60,
+  "live_alerts": 0,
+  "gateway_writes": 30,
+  "fixtures": {
+    "unexpected_alerts": 20,
+    "normal_alerts": 0,
+    "per_class": 20
+  },
+  "median_delta_ms": -0.3425
+}
