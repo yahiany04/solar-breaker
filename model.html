@@ -10,7 +10,7 @@
 <body><header><div><strong><span class="sun">☀</span> Solar breaker</strong><span>Team 22 &nbsp; / &nbsp; Software model</span></div></header>
 <main><div class="row heading"><div><div class="eyebrow">BROWSER MODEL &nbsp; / &nbsp; NO PLC CONNECTION</div><h1>Who can close the breaker?</h1></div><a href="./" id="back">Dashboard</a></div>
 <p class="intro">Both breakers start OPEN. Send the same request to both models. Only the operator should be allowed to change the switch.</p>
-<div id="commands"><button class="primary" id="office">Office requests CLOSE</button><button id="open">Operator opens</button><button id="close">Operator closes</button><button id="reset">Reset both</button></div>
+<div id="commands"><button disabled class="primary" id="office">Office requests CLOSE</button><button disabled id="open">Operator opens</button><button disabled id="close">Operator closes</button><button disabled id="reset">Reset both</button></div>
 <div class="pair" id="pair" aria-live="polite"></div>
 <article class="trace"><div class="row"><h2>What changed?</h2><button id="export" disabled>Save model log</button></div><div id="trace"></div></article>
 <footer>OPEN means isolated from the electricity grid. CLOSED means connected. These two switches exist only in this browser. The OpenPLC lab measures network access and authorized commands separately.</footer>

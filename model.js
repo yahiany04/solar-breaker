@@ -62,3 +62,5 @@ $("export").onclick=()=>{
  a.download="breaker-model.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 };
 reset();
+
+document.querySelectorAll("#commands button").forEach(button=>button.disabled=false);
