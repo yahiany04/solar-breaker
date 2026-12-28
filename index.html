@@ -4,7 +4,7 @@
 <body><header><div><strong><span class="sun">☀</span> Solar breaker</strong><span>ECE457 &nbsp; / &nbsp; Topic 4 &nbsp; / &nbsp; Team 22</span></div></header>
 <main>
 <div class="row heading"><div><div id="origin" class="eyebrow">LOADING MEASUREMENTS</div><h1>Who can reach the breaker?</h1></div><button class="primary" id="run" disabled>Loading…</button></div>
-<div class="intro" id="intro"></div>
+<div class="row" style="margin-bottom:15px"><div class="intro" style="margin:0;flex:1;min-width:240px" id="intro"></div><a href="model.html" style="font-weight:600">Try the office vs. operator model →</a></div>
 <div class="pair">
 <article class="plant"><div class="row"><div><small>BREAKER B01</small><h2 id="actual">Waiting</h2></div><div id="time"></div></div>
 <svg viewBox="0 0 570 165" role="img" aria-label="The breaker connects the solar panels on the left to the electrical grid on the right">
@@ -32,5 +32,5 @@
 <div class="steps"><div><b>1 &nbsp; Operator</b><p>Open or close sends a request to the controller.</p></div><div><b>2 &nbsp; Network</b><p id="network"></p></div><div><b>3 &nbsp; Controller</b><p>Every 20 ms, OpenPLC copies the request on coil 0 to feedback on coil 1.</p></div><div><b>4 &nbsp; Confirmation</b><p>A pass requires a change and a matching readback within one second.</p></div></div></article>
 <div class="pair"><article><h2>Observed traffic</h2><p id="live"></p><p id="cert"></p><p id="monitor"></p></article>
 <article><h2>Offline alert checks</h2><p id="sample"></p><div class="buttons"><button id="normal">Normal record</button><button id="unexpected">Unexpected record</button></div><p id="example" aria-live="polite">Select a saved example to inspect its verdict. This sends no traffic.</p><a href="fixtures.csv" download>Download all 40 labelled records</a></article></div>
-<footer>Software simulation only. A successful corporate connection establishes reachability. No unauthorized change of the breaker was tested. The TLS gateway and PLC share a private local link.</footer>
+<footer>The OpenPLC test checks corporate access and authorized changes. The separate browser model shows the effect of accepting an office request. It sends no commands to OpenPLC.</footer>
 </main></body></html>

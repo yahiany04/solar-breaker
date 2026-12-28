@@ -152,7 +152,7 @@ async function action(name){
 }
 async function init(){
  $("toggle").hidden=$("checks").hidden=!local;$("replay").hidden=local;
- $("intro").textContent=local?"Run all checks repeats the command-window tests on this isolated controller. It cycles the simulated breaker 90 times and returns to baseline.":"Explore a saved OpenPLC test, one event at a time. This replay has no connection to a controller. Select a policy or press play.";
+ $("intro").textContent=local?"Run all checks repeats the terminal tests. It cycles the simulated breaker 90 times and returns to baseline.":"Select a policy or press play. This page replays saved OpenPLC measurements without connecting to a controller.";
  $("feed").textContent=local?"Live activity":"Recorded events";
  $("panel").textContent=local?"Lab controls":"Explore the test";
  await examplesFromCSV();

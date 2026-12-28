@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Office or operator? · Team 22</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script defer src="model.js"></script>
+<style>
+.pair{grid-template-columns:1fr 1fr}.model{padding:21px 24px}.model h2{margin:4px 0 12px}.model svg{max-height:117px;margin:8px 0 10px}.model svg text{font-size:17px}
+.result{padding:12px 15px;background:#f0f4f4;border-left:4px solid #829ba1;min-height:71px;font-size:16px}.bad{color:#8b3b0b;background:#fff0e1;border-color:#c2681a}.good{background:#def5ec;color:#095544;border-color:#1e846f}.status{background:#113b42;color:white;padding:14px 18px 6px;border-radius:10px;margin:12px 0}.status strong{font-size:24px;letter-spacing:.5px}.status .row{color:#d4eee6}.status .row strong{color:#fff}
+#commands{display:flex;align-items:center;gap:10px;margin:15px 0 18px;flex-wrap:wrap}#commands button{padding:12px 18px}.trace{padding:17px 22px}.trace h2{margin:0}#trace{overflow:auto}#trace table{min-width:570px}.note2{font-size:14px;color:#536870}.model .eyebrow{letter-spacing:1px}.row a{font-size:15px}
+@media(max-width:750px){.pair{grid-template-columns:1fr}.model{padding:15px}#commands button{flex:auto}.heading{margin-top:15px}.primary{width:auto}}
+</style></head>
+<body><header><div><strong><span class="sun">☀</span> Solar breaker</strong><span>Team 22 &nbsp; / &nbsp; Software model</span></div></header>
+<main><div class="row heading"><div><div class="eyebrow">BROWSER MODEL &nbsp; / &nbsp; NO PLC CONNECTION</div><h1>Who can close the breaker?</h1></div><a href="./" id="back">Dashboard</a></div>
+<p class="intro">Both breakers start OPEN. Send the same request to both models. Only the operator should be allowed to change the switch.</p>
+<div id="commands"><button class="primary" id="office">Office requests CLOSE</button><button id="open">Operator opens</button><button id="close">Operator closes</button><button id="reset">Reset both</button></div>
+<div class="pair" id="pair" aria-live="polite"></div>
+<article class="trace"><div class="row"><h2>What changed?</h2><button id="export" disabled>Save model log</button></div><div id="trace"></div></article>
+<footer>OPEN means isolated from the electricity grid. CLOSED means connected. These two switches exist only in this browser. The OpenPLC lab measures network access and authorized commands separately.</footer>
+</main>
+<template id="panel"><article class="model"><div class="eyebrow"></div><h2></h2>
+<div class="status"><div class="row"><strong></strong><span></span></div>
+<svg viewBox="0 0 460 117" role="img" aria-label="Solar panel, breaker and power line">
+<g stroke="#97d8cc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<circle cx="54" cy="22" r="13" fill="#ffcb73" stroke="none"/><path d="M25 34H91L107 75H9Z" fill="#265e68"/><path d="M47 34L41 75M69 34L75 75M17 54H99M58 75V85M42 85H74"/>
+<path d="M365 85L396 9L427 85M355 54H438L396 31Z M364 33H428L396 17Z M370 81L415 54M422 81L377 54"/>
+<path d="M100 54H192M268 54H355" stroke-width="4"/><circle cx="198" cy="54" r="6"/><circle cx="262" cy="54" r="6"/><path class="blade" d="M204 54L251 21" stroke="#ffd074" stroke-width="6"/></g>
+<g text-anchor="middle"><text x="58" y="108">Solar plant</text><text x="230" y="108">Breaker</text><text x="396" y="108">Grid</text></g></svg></div>
+<div class="result"></div></article></template></body></html>
