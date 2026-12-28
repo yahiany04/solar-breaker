@@ -163,7 +163,12 @@ function refresh(d){
  const latest=d.history[0];
  signalView(d.signal||{kind:latest?.action==="compare"?"complete":"reading",mode:d.mode,time:d.updated},d.state,d.trials||[]);
  $("reading").textContent=d.state==="UNKNOWN"?"Feedback unavailable":"Feedback coil 1 · "+d.state+" · OpenPLC";
- $("monitor").textContent="Since startup: "+d.live.count+" cleartext writes observed. "+d.live.alarms+" alerts."+(d.live.latest?" Last alert: "+d.live.latest.alert+" at "+d.live.latest.time:"");
+ $("monitor").textContent="Since startup: "+d.live.count+" cleartext writes observed. "+d.live.alarms+" alerts."+(d.live.latest?" Last alert: "+d.live.latest.alert+" from "+d.live.latest.source+" at "+d.live.latest.time:"");
+ $("monitor").classList.toggle("alarm",d.live.alarms>0);
+ $("securityCounts").hidden=false;
+ $("securityCounts").textContent="Office packets "+(d.mode==="baseline"?"allowed":"blocked")+" since policy change: "+d.live.rule_packets+". Since startup: "+d.live.gateway_writes+" TLS writes, "+d.live.rejected+" rejected sessions. Commands denied at gateway: "+d.live.policy_denials+".";
+ $("passiveTest").hidden=!d.live.test_total;
+ $("passiveTest").textContent="Detector self-test: "+d.live.test_hits+"/"+d.live.test_total+" source warnings. A second rule treats every sender as untrusted. These are test warnings only.";
  if(d.history.length)message(d.history[0].message,d.history[0].kind==="warn");
  else message("Select Test corporate access, then close and reopen the breaker.");
  $("origin").textContent="LOCAL LAB  /  "+(d.state==="UNKNOWN"?"NO FEEDBACK":"CONNECTED")
@@ -231,7 +236,13 @@ async function init(){
   for(const btn of modeButtons)btn.onclick=()=>{pause();move(timeline.findIndex(e=>e.mode===btn.dataset.mode&&e.kind==="network"))};
   $("step").oninput=()=>{pause();move(Number($("step").value))};
   $("prev").onclick=()=>{pause();move(index-1)};$("next").onclick=()=>{pause();move(index+1)};
-  $("run").onclick=play;move(0);pause()
+  $("run").onclick=play;move(0);pause();
+  const note=$("passiveTest");
+  try{
+   const test=await get("detector.json");
+   note.textContent="Separate recorded detector test ("+test.run+"): "+test.warnings+"/"+test.total+" authorized writes triggered the untrusted-source test rule. The normal rule raised "+test.actual+" alerts.";
+  }catch{note.textContent="Separate detector recording unavailable."}
+  note.hidden=false;
  }
 }
 init().catch(fail);
