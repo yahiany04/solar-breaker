@@ -24,6 +24,14 @@
 <div id="replay" hidden><label for="step">Recorded event <span id="position"></span></label><input type="range" min="0" max="1" id="step" value="0"><div class="row"><button id="prev">Previous</button><button id="next">Next event</button></div></div>
 <div id="path" aria-live="polite"></div></article>
 </div>
+<article class="signal" id="signal">
+<div class="row"><h2 id="signalName">Signal path</h2><small id="signalTime">Waiting for feedback</small></div>
+<div class="route"><div><span>Source</span><b id="fromNode">—</b></div><i></i>
+<div><span>Access check</span><b id="gateNode">—</b></div><i></i>
+<div><span>Controller</span><b id="plcNode">—</b></div><i></i>
+<div><span>Feedback</span><b id="replyNode">—</b></div></div>
+<div class="pulse"><span id="samplesLabel">30 operator changes</span><div id="samples"></div><b id="sampleCount"></b></div>
+<p id="signalNote"></p></article>
 <div class="pair"><article><div class="row"><h2>Before and after</h2><small id="source"></small></div>
 <div id="metrics"></div><p class="muted">Each row uses 20 corporate connections and 30 operator commands. Time runs from the write to matching feedback.</p>
 <div class="links"><a href="commands.csv" download>Commands</a><a href="connections.csv" download>Connections</a><a href="summary.json" download>Summary</a><a href="timeline.json" download>Event log</a></div></article>

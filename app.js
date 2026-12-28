@@ -76,9 +76,62 @@ function describe(e){
 function eventLine(e){
  return {...e,message:describe(e),kind:(e.outcome==="connected"||e.outcome==="inconclusive"||e.transition===false)?"warn":"info"}
 }
+let lastSignal="",batch=[],batchMode="";
+function signalView(e,actual,rows=[]){
+ const mode=e?.mode||current;
+ const key=[e?.time,e?.kind,mode,actual,rows.length,summary?.run].join("/");
+ if(key===lastSignal)return;
+ lastSignal=key;
+ const secure=mode==="secure",k=e?.kind;
+ const check=secure?"TLS gateway":"Firewall";
+ let nodes=["Operator screen",names[mode]||"Unavailable","Coil 1",actual];
+ let blocked=false,desc="Current breaker reading. Choose a check to follow its path.";
+ if(k==="connection"||k==="network"){
+  blocked=k==="network"?e.denied>0:e.outcome==="denied";
+  const status=k==="network"?e.connected+" accepted · "+e.denied+" blocked":blocked?"Blocked":e.outcome==="connected"?"Connected":"Inconclusive";
+  nodes=["Office computer",status,"No command",actual];
+  desc="TCP access check only. "+(k==="connection"?"Port "+e.port+" · firewall counter +"+e.rule_packet_delta+". ":"")+"No breaker command was sent.";
+ }else if(k==="command"){
+  nodes=["Request "+e.request,secure?"TLS · 802":"Modbus · 1502",e.previous+" → "+(e.observed||"unknown"),e.transition?value(e.elapsed_ms):"Unconfirmed"];
+  desc=e.transition?"Coil 1 changed to the requested position. The last value is the time from write to confirmation.":"No confirmed change. Inspect the activity log.";
+ }else if(k==="identity"){
+  blocked=e.rejected;
+  nodes=[e.identity+" certificate",blocked?"Rejected":"Review",e.forwarded+" forwarded",actual];
+  desc="The gateway checked the certificate before any operator action.";
+ }else if(k==="measure"||k==="monitor"||k==="complete"){
+  nodes=["Operator trials",check,rows.filter(t=>t.transition).length+" confirmed",actual];
+  desc="Each bar below represents one measured write and feedback check.";
+ }else if(!mode){nodes=["Unavailable","—","—","UNKNOWN"];desc="No fresh controller reading."}
+ $("signalName").textContent=(local?"Live":"Recorded")+" signal path";
+ $("signalTime").textContent=(e?.time||"").slice(11,23)+(e?.time?" UTC":"");
+ ["fromNode","gateNode","plcNode","replyNode"].forEach((id,i)=>$(id).textContent=nodes[i]);
+ $("signalNote").textContent=desc;
+ $("signal").classList.toggle("stopped",!!blocked);
+ const route=$("signal").querySelector(".route");
+ route.classList.remove("pulse-on");
+ if(k&&k!=="reading"&&k!=="complete"){void route.offsetWidth;route.classList.add("pulse-on")}
+ $("samples").replaceChildren();
+ const changes=rows.slice(-30);
+ for(let i=0;i<30;i++){
+  const v=changes[i],bar=document.createElement("span");
+  if(v){
+   bar.className=v.transition?"confirmed":"missed";
+   bar.style.height=Math.min(100,Math.max(18,(v.elapsed_ms||0)*2.5))+"%";
+   bar.title="Trial "+v.trial+" · "+v.request+" · "+value(v.elapsed_ms);
+  }
+  $("samples").appendChild(bar);
+ }
+ $("samplesLabel").textContent=(names[mode]||"No policy")+" · measured trials";
+ $("sampleCount").textContent=changes.length+"/30";
+}
 function display(e,items,actual){
  const entry=eventLine(e);
  drawState(e.mode,actual,e.time);message(entry.message,entry.kind==="warn");feed(items);
+ if(local){
+  if(e.kind==="policy"||batchMode!==e.mode){batch=[];batchMode=e.mode}
+  if(e.kind==="command")batch.push(e);
+  signalView(e,actual,batch);
+ }else signalView(e,actual,timeline.slice(0,index+1).filter(t=>t.mode===e.mode&&t.kind==="command"));
  $("reading").textContent=e.kind==="command"?"Request "+e.request+" · feedback "+(e.observed||"unknown")+" · "+value(e.elapsed_ms):"Feedback coil 1 · "+actual
 }
 function move(n){
@@ -107,6 +160,8 @@ function play(){
 function refresh(d){
  if(!summary||summary.run!==d.summary.run)table(d.summary);
  drawState(d.mode,d.state,d.updated);feed(d.history);
+ const latest=d.history[0];
+ signalView(d.signal||{kind:latest?.action==="compare"?"complete":"reading",mode:d.mode,time:d.updated},d.state,d.trials||[]);
  $("reading").textContent=d.state==="UNKNOWN"?"Feedback unavailable":"Feedback coil 1 · "+d.state+" · OpenPLC";
  $("monitor").textContent="Since startup: "+d.live.count+" cleartext writes observed. "+d.live.alarms+" alerts."+(d.live.latest?" Last alert: "+d.live.latest.alert+" at "+d.live.latest.time:"");
  if(d.history.length)message(d.history[0].message,d.history[0].kind==="warn");
@@ -139,6 +194,7 @@ async function compare(resp){
 function fail(error){
  $("origin").textContent=local?"LOCAL LAB  /  CHECK CONNECTION":"RECORDING UNAVAILABLE";
  drawState(null,"UNKNOWN",new Date().toISOString());
+ signalView(null,"UNKNOWN");
  message(error.message+". "+(local?"Check the command window and refresh.":"Reload this page."),true)
 }
 async function action(name){
